@@ -49,18 +49,25 @@ public class Main {
                     System.out.print("Enter Check-Out Date: ");
                     String checkOut = sc.nextLine();
 
-                    Customer customer = new Customer(1, name, phone);
+                    Customer customer = new Customer(bookingService.getNextCustomerId(),
+                            name,
+                            phone
+                    );
 
                     bookingService.bookRoom(customer, room, checkIn, checkOut);
 
                     break;
 
                 case 3:
-                    System.out.println("Cancelling reservation...");
+                    System.out.print("Enter Booking ID: ");
+                    int bookingId = sc.nextInt();
+
+                    bookingService.cancelReservation(bookingId);
+
                     break;
 
                 case 4:
-                    System.out.println("Displaying booking details...");
+                    bookingService.viewBookings();
                     break;
 
                 case 5:

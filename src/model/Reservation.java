@@ -36,4 +36,11 @@ public class Reservation {
         System.out.println("Check-Out Date : " + checkOutDate);
         System.out.println("Payment Status : " + paymentStatus);
     }
+    public int getBookingId() {
+        return bookingId;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
 }
