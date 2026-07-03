@@ -43,4 +43,17 @@ public class Reservation {
     public Room getRoom() {
         return room;
     }
+    @Override
+    public String toString() {
+
+        return bookingId + ","
+                + customer.getCustomerId() + ","
+                + customer.getName() + ","
+                + customer.getPhone() + ","
+                + room.getRoomId() + ","
+                + room.getCategory() + ","
+                + checkInDate + ","
+                + checkOutDate + ","
+                + paymentStatus;
+    }
 }

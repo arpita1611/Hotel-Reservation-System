@@ -11,6 +11,7 @@ public class BookingService {
     private ArrayList<Reservation> reservations = new ArrayList<>();
     private int bookingCounter = 1001;
     private int customerCounter = 1;
+    private PaymentService paymentService = new PaymentService();
 
     public void bookRoom(Customer customer, Room room,
                          String checkIn,
@@ -36,6 +37,11 @@ public class BookingService {
                 checkOut,
                 "Paid"
         );
+
+        if (!paymentService.makePayment(room.getPrice())) {
+            System.out.println("Booking cancelled.");
+            return;
+        }
 
         reservations.add(reservation);
 
@@ -77,7 +83,7 @@ public class BookingService {
 
         System.out.println("Booking ID not found.");
     }
-    
+
     public int getNextCustomerId() {
         return customerCounter++;
     }
