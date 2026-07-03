@@ -3,6 +3,7 @@ package service;
 import model.Customer;
 import model.Reservation;
 import model.Room;
+import util.FileService;
 
 import java.util.ArrayList;
 
@@ -12,6 +13,7 @@ public class BookingService {
     private int bookingCounter = 1001;
     private int customerCounter = 1;
     private PaymentService paymentService = new PaymentService();
+    private FileService fileService = new FileService();
 
     public void bookRoom(Customer customer, Room room,
                          String checkIn,
@@ -44,7 +46,8 @@ public class BookingService {
         }
 
         reservations.add(reservation);
-
+        fileService.saveBooking(reservation.toString());
+        
         System.out.println("\nRoom booked successfully!");
         reservation.displayReservation();
     }
