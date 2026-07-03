@@ -2,13 +2,16 @@
 
 import java.util.Scanner;
 
-import model.Room;
+import model.*;
+import service.*;
 
 public class Main {
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+        RoomService roomService = new RoomService();
+        BookingService bookingService = new BookingService();
         int choice;
 
         do {
@@ -24,11 +27,32 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Searching available rooms...");
+                    roomService.displayAvailableRooms();
                     break;
 
                 case 2:
-                    System.out.println("Booking a room...");
+                    System.out.print("Enter Room ID: ");
+                    int roomId = sc.nextInt();
+                    sc.nextLine(); // consume newline
+
+                    Room room = roomService.getRoomById(roomId);
+
+                    System.out.print("Enter Customer Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Phone Number: ");
+                    String phone = sc.nextLine();
+
+                    System.out.print("Enter Check-In Date: ");
+                    String checkIn = sc.nextLine();
+
+                    System.out.print("Enter Check-Out Date: ");
+                    String checkOut = sc.nextLine();
+
+                    Customer customer = new Customer(1, name, phone);
+
+                    bookingService.bookRoom(customer, room, checkIn, checkOut);
+
                     break;
 
                 case 3:

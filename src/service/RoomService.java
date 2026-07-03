@@ -37,4 +37,14 @@ public class RoomService {
             System.out.println("No rooms available.");
         }
     }
+
+    public Room getRoomById(int roomId) {
+        for (Room room : rooms) {
+
+            if (room.getRoomId() == roomId) {
+                return room;
+            }
+        }
+        return null;
+    }
 }
