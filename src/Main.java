@@ -25,11 +25,7 @@ public class Main {
             switch (choice) {
                 case 1:
                     System.out.println("Searching available rooms...");
-
-                    Room room2 = new Room(102, "Deluxe", 3000, false);
-                    room2.displayRoom();
                     break;
-
 
                 case 2:
                     System.out.println("Booking a room...");
