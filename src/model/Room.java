@@ -33,4 +33,12 @@ public class Room {
     public void setAvailable(boolean available) {
         this.available = available;
     }
+
+    public void displayRoom() {
+        System.out.println("----------------------------");
+        System.out.println("Room ID   : " + roomId);
+        System.out.println("Category  : " + category);
+        System.out.println("Price     : ₹" + price);
+        System.out.println("Available : " + (available ? "Yes" : "No"));
+    }
 }
